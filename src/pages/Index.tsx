@@ -2,8 +2,20 @@ import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { GraduationCap, BarChart3, Users, Shield, ArrowRight } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  GraduationCap,
+  BarChart3,
+  Users,
+  Shield,
+  ArrowRight,
+} from "lucide-react";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -11,7 +23,9 @@ const Index = () => {
 
   useEffect(() => {
     const checkUser = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
       if (session) {
         navigate("/dashboard");
       } else {
@@ -35,7 +49,7 @@ const Index = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-              <GraduationCap className="h-6 w-6 text-white" />
+              <img src="/bisu-logo2.jpg" alt="" />
             </div>
             <h1 className="text-xl font-bold">Student Profiling System</h1>
           </div>
@@ -64,7 +78,8 @@ const Index = () => {
               </div>
               <CardTitle>For Students</CardTitle>
               <CardDescription>
-                Create your profile, upload documents, and track your enrollment status
+                Create your profile, upload documents, and track your enrollment
+                status
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -116,7 +131,11 @@ const Index = () => {
         </div>
 
         <div className="text-center">
-          <Button size="lg" onClick={() => navigate("/auth")} className="shadow-lg">
+          <Button
+            size="lg"
+            onClick={() => navigate("/auth")}
+            className="shadow-lg"
+          >
             Get Started
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>

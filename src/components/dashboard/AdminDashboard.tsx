@@ -2,7 +2,13 @@ import { useState, useEffect } from "react";
 import { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { LogOut, Shield, Users, BarChart3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -30,8 +36,8 @@ const AdminDashboard = ({ user }: AdminDashboardProps) => {
       if (profiles) {
         setStats({
           total: profiles.length,
-          pending: profiles.filter(p => p.status === "pending").length,
-          approved: profiles.filter(p => p.status === "approved").length,
+          pending: profiles.filter((p) => p.status === "pending").length,
+          approved: profiles.filter((p) => p.status === "approved").length,
         });
       }
     } catch (error) {
@@ -50,7 +56,7 @@ const AdminDashboard = ({ user }: AdminDashboardProps) => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-              <Shield className="h-5 w-5 text-white" />
+              <img src="/bisu-logo2.jpg" alt="" />
             </div>
             <div>
               <h1 className="text-xl font-bold">Registrar Dashboard</h1>
@@ -68,7 +74,9 @@ const AdminDashboard = ({ user }: AdminDashboardProps) => {
         <div className="grid gap-6 md:grid-cols-3 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Students</CardTitle>
+              <CardTitle className="text-sm font-medium">
+                Total Students
+              </CardTitle>
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -77,7 +85,9 @@ const AdminDashboard = ({ user }: AdminDashboardProps) => {
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Pending Review</CardTitle>
+              <CardTitle className="text-sm font-medium">
+                Pending Review
+              </CardTitle>
               <Users className="h-4 w-4 text-yellow-500" />
             </CardHeader>
             <CardContent>
@@ -106,11 +116,11 @@ const AdminDashboard = ({ user }: AdminDashboardProps) => {
               Analytics
             </TabsTrigger>
           </TabsList>
-          
+
           <TabsContent value="students">
             <StudentList onUpdate={fetchStats} />
           </TabsContent>
-          
+
           <TabsContent value="analytics">
             <AnalyticsDashboard />
           </TabsContent>

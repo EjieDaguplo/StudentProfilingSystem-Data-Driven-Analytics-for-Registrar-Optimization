@@ -2,9 +2,22 @@ import { useState, useEffect } from "react";
 import { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { LogOut, User as UserIcon, Upload, CheckCircle, Clock, XCircle } from "lucide-react";
+import {
+  LogOut,
+  User as UserIcon,
+  Upload,
+  CheckCircle,
+  Clock,
+  XCircle,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import StudentProfileForm from "./StudentProfileForm";
@@ -59,7 +72,7 @@ const StudentDashboard = ({ user }: StudentDashboardProps) => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-              <UserIcon className="h-5 w-5 text-white" />
+              <img src="/bisu-logo2.jpg" alt="" />
             </div>
             <div>
               <h1 className="text-xl font-bold">Student Portal</h1>
@@ -81,24 +94,39 @@ const StudentDashboard = ({ user }: StudentDashboardProps) => {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <div>
-                    {profile.status === 'approved' && <CheckCircle className="h-8 w-8 text-green-500" />}
-                    {profile.status === 'pending' && <Clock className="h-8 w-8 text-yellow-500" />}
-                    {profile.status === 'rejected' && <XCircle className="h-8 w-8 text-red-500" />}
+                    {profile.status === "approved" && (
+                      <CheckCircle className="h-8 w-8 text-green-500" />
+                    )}
+                    {profile.status === "pending" && (
+                      <Clock className="h-8 w-8 text-yellow-500" />
+                    )}
+                    {profile.status === "rejected" && (
+                      <XCircle className="h-8 w-8 text-red-500" />
+                    )}
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold">Application Status</h3>
+                    <h3 className="text-lg font-semibold">
+                      Application Status
+                    </h3>
                     <p className="text-sm text-muted-foreground">
-                      {profile.status === 'approved' && 'Your application has been approved! You can now upload documents.'}
-                      {profile.status === 'pending' && 'Your application is under review by the registrar.'}
-                      {profile.status === 'rejected' && 'Your application has been rejected. Please contact the registrar for details.'}
+                      {profile.status === "approved" &&
+                        "Your application has been approved! You can now upload documents."}
+                      {profile.status === "pending" &&
+                        "Your application is under review by the registrar."}
+                      {profile.status === "rejected" &&
+                        "Your application has been rejected. Please contact the registrar for details."}
                     </p>
                   </div>
                 </div>
-                <Badge className={
-                  profile.status === 'approved' ? 'bg-green-500' :
-                    profile.status === 'pending' ? 'bg-yellow-500' :
-                      'bg-red-500'
-                }>
+                <Badge
+                  className={
+                    profile.status === "approved"
+                      ? "bg-green-500"
+                      : profile.status === "pending"
+                      ? "bg-yellow-500"
+                      : "bg-red-500"
+                  }
+                >
                   {profile.status}
                 </Badge>
               </div>
